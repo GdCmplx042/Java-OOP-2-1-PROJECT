@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="768.0" prefWidth="1000.0" styleClass="table-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.BlackjackController">
+   <children>
+      <BorderPane>
+         <top>
+            <VBox alignment="CENTER" spacing="14.0" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="0.0" left="40.0" right="40.0" top="28.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER" spacing="14.0">
+                     <children>
+                        <Label styleClass="hand-title" text="Dealer" />
+                        <Label fx:id="dealerScore" alignment="CENTER" minWidth="84.0" styleClass="score-badge" />
+                     </children>
+                  </HBox>
+                  <HBox fx:id="dealerCards" alignment="CENTER" minHeight="150.0" spacing="-25.0" styleClass="card-row" />
+               </children>
+            </VBox>
+         </top>
+         <center>
+            <Label styleClass="table-hint" text="Dealer stands on 17" BorderPane.alignment="CENTER" />
+         </center>
+         <bottom>
+            <VBox alignment="CENTER" spacing="22.0" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="28.0" left="40.0" right="40.0" top="0.0" />
+               </padding>
+               <children>
+                  <HBox fx:id="playerCards" alignment="CENTER" minHeight="150.0" spacing="-25.0" styleClass="card-row" />
+                  <HBox alignment="CENTER_LEFT" spacing="14.0">
+                     <children>
+                        <Label styleClass="hand-title" text="You" />
+                        <Label fx:id="playerScore" alignment="CENTER" minWidth="84.0" styleClass="score-badge" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#backToMenu" prefHeight="56.0" prefWidth="110.0" styleClass="ghost-button" text="Menu" />
+                        <Button fx:id="standButton" mnemonicParsing="false" onAction="#stand" prefHeight="56.0" prefWidth="130.0" styleClass="secondary-button" text="Stand" />
+                        <Button fx:id="hitButton" mnemonicParsing="false" onAction="#hit" prefHeight="56.0" prefWidth="130.0" styleClass="primary-button" text="Hit" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </bottom>
+      </BorderPane>
+      <VBox fx:id="resultOverlay" alignment="CENTER" styleClass="result-overlay" visible="false">
+         <children>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="400.0" minWidth="300.0" spacing="24.0" styleClass="result-panel">
+               <children>
+                  <Label fx:id="resultLabel" alignment="CENTER" minWidth="-Infinity" styleClass="result-label" text="Dealer wins" wrapText="true" />
+                  <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" prefHeight="56.0" prefWidth="200.0" styleClass="primary-button" text="Play again" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

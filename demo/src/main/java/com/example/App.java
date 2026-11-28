@@ -2,43 +2,36 @@ package com.example;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import java.io.IOException;
-import javafx.scene.Parent;
 
-/**
- * JavaFX App
- */
+import java.io.IOException;
+
 public class App extends Application {
 
-    private Blackjack blackjack;
-
-    private static Scene scene;
+    private static Stage primaryStage;
 
     @Override
     public void start(Stage stage) throws IOException {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("primary.fxml"));
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        primaryStage = stage;
+
+        loadScene("menu.fxml");
+
+        stage.setTitle("Card Games");
+        stage.show();
     }
 
-    public void unloadBlackjack() {
-        blackjack = null;
+    public static void loadScene(String fxml) throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+            App.class.getResource(fxml)
+        );
+
+        Scene scene = new Scene(loader.load());
+
+        primaryStage.setScene(scene);
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
-
 }
