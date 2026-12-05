@@ -2,28 +2,25 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="768.0" prefWidth="1000.0" styleClass="menu-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.SceneController">
+<StackPane style="-fx-font-family: 'Segoe UI'; " prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.SceneController">
    <children>
-      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="16.0">
+      <ImageView fitHeight="1080.0" fitWidth="1920.0">
+         <image>
+            <Image url="@assets/image/background.jpg" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="22.0">
          <children>
-            <HBox alignment="CENTER" spacing="22.0">
-               <children>
-                  <Label styleClass="suit-label, suit-black" text="♠" />
-                  <Label styleClass="suit-label, suit-red" text="♥" />
-                  <Label styleClass="suit-label, suit-black" text="♣" />
-                  <Label styleClass="suit-label, suit-red" text="♦" />
-               </children>
-            </HBox>
-            <Label styleClass="title-label" text="Card Games" />
-            <Label styleClass="subtitle-label" text="Choose a game to start playing." />
-            <Region prefHeight="28.0" />
-            <Button mnemonicParsing="false" onAction="#switchToBlackjack" prefHeight="60.0" prefWidth="300.0" styleClass="primary-button" text="Play Blackjack" />
-            <Button mnemonicParsing="false" onAction="#exit" prefHeight="60.0" prefWidth="300.0" styleClass="secondary-button" text="Quit" />
+            <Label text="Cards R Us" style="-fx-font-size: 80px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" />
+            <Label text="Choose a game to start playing." style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            <Button mnemonicParsing="false" onAction="#switchToBlackjack" text="PLAY BLACKJACK" prefWidth="340.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #2e7d32; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
+            <Button mnemonicParsing="false" onAction="#switchToPoker" text="PLAY POKER" prefWidth="340.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #1565c0; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
+            <Button mnemonicParsing="false" onAction="#exit" text="QUIT" prefWidth="340.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #b3261e; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
          </children>
       </VBox>
    </children>

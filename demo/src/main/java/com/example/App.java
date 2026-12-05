@@ -1,11 +1,11 @@
 package com.example;
 
+import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class App extends Application {
 
@@ -16,8 +16,7 @@ public class App extends Application {
         primaryStage = stage;
 
         loadScene("menu.fxml");
-
-        stage.setTitle("Card Games");
+        stage.setTitle("Cards R Us");
         stage.show();
     }
 

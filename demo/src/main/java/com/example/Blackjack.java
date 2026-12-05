@@ -1,5 +1,5 @@
 package com.example;
-
+ 
 import java.util.Random;
 
 public class Blackjack { // Casinos don't keep one deck for blackjack to keep players from counting
@@ -13,6 +13,7 @@ public class Blackjack { // Casinos don't keep one deck for blackjack to keep pl
     public int pcard = 0;
     public int dcard = 0;
     public int bust = 0;
+    public int aceCount = 0;
     public int result = 0;
 
     public int getScore(int x) {
@@ -44,10 +45,15 @@ public class Blackjack { // Casinos don't keep one deck for blackjack to keep pl
 
     public void hit() {
         drawCard(0);
-        if (pscore > 21) {
+        if (pscore > 21 && aceCount <= 0) {
             bust = 1;
             result = -1;
         }
+        else if (pscore > 21 && aceCount > 0)
+            {
+                pscore -=10;
+                aceCount--;
+            } 
     }
 
     public void drawCard(int x) { // 0 - player, 1 - dealer
@@ -63,6 +69,7 @@ public class Blackjack { // Casinos don't keep one deck for blackjack to keep pl
                 pscore += rank;
             }
             if (rank == 14) {
+                aceCount++;
                 pscore += 11;
                 if (pscore > 21) {
                     pscore -= 10;
@@ -97,5 +104,6 @@ public class Blackjack { // Casinos don't keep one deck for blackjack to keep pl
         dcard = 0;
         bust = 0;
         result = 0;
+        aceCount = 0;
     }
 }

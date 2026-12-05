@@ -7,7 +7,10 @@ package com.example;
 // import javafx.scene.Node;
 // import javafx.scene.Parent;
 // import javafx.scene.Scene;
+import java.io.IOException;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -15,23 +18,18 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import java.io.IOException;
-
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-
 public class BlackjackController {
 
     private boolean gameFinished = false;
 
     private final String[] suits = { // List of suits, range 0-3
-            "diamonds", "hearts", "clubs", "spades"
+        "diamonds", "hearts", "clubs", "spades"
     };
 
     private final String[] ranks = { // List of ranks, range 2-14, initial two are empty strings to adjust for
-                                     // numerical consistency
-            "", "", "2", "3", "4", "5", "6",
-            "7", "8", "9", "10", "J", "Q", "K", "A"
+        // numerical consistency
+        "", "", "2", "3", "4", "5", "6",
+        "7", "8", "9", "10", "J", "Q", "K", "A"
     };
 
     @FXML
@@ -76,7 +74,6 @@ public class BlackjackController {
         }
 
         // UI update
-
         int[][] cards = game.getCards(0); // get the array
         int lastCard = game.pcard - 1;
 
@@ -142,7 +139,6 @@ public class BlackjackController {
         int[][] d = game.getCards(1);
 
         // Draw the cards on the table
-
         for (int i = 0; i < game.pcard; i++) {
             playerCards.getChildren().add(loadCard(p[i][0], p[i][1]));
         }
@@ -157,7 +153,6 @@ public class BlackjackController {
         }
 
         // Scoreline update
-
         playerScore.setText("Player: " + game.getScore(0));
         if (game.dcard != 2) {
             dealerScore.setText("Dealer: " + game.getScore(1));
@@ -181,19 +176,17 @@ public class BlackjackController {
     public void initialize() {
         startGame();
     }
-
+ 
     // Final result
-
     private void showResult() {
 
-        if (game.result == 1)
+        if (game.result == 1) {
             resultLabel.setText("YOU WIN!");
-
-        else if (game.result == -1)
+        } else if (game.result == -1) {
             resultLabel.setText("DEALER WINS!");
-
-        else
+        } else {
             resultLabel.setText("DRAW!");
+        }
 
         resultOverlay.setVisible(true);
         resultOverlay.setManaged(true);
