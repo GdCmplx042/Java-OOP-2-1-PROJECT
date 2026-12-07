@@ -1,18 +1,12 @@
 package com.example;
 
-// import java.io.IOException;
-// import javafx.event.ActionEvent;
-// import javafx.fxml.FXMLLoader;
-// import javafx.stage.Stage;
-// import javafx.scene.Node;
-// import javafx.scene.Parent;
-// import javafx.scene.Scene;
 import java.io.IOException;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -22,18 +16,45 @@ public class BlackjackController {
 
     private boolean gameFinished = false;
 
+    private final int interval = 1000; // interval amount
+
     private final String[] suits = { // List of suits, range 0-3
-        "diamonds", "hearts", "clubs", "spades"
+            "diamonds", "hearts", "clubs", "spades"
     };
 
     private final String[] ranks = { // List of ranks, range 2-14, initial two are empty strings to adjust for
-        // numerical consistency
-        "", "", "2", "3", "4", "5", "6",
-        "7", "8", "9", "10", "J", "Q", "K", "A"
+            // numerical consistency
+            "", "", "2", "3", "4", "5", "6",
+            "7", "8", "9", "10", "J", "Q", "K", "A"
     };
+
+    private final HBox[] players = new HBox[7]; // max 7 for limiting
+    private final Label[] status = new Label[7]; // status of 7 hands
 
     @FXML
     private HBox playerCards;
+
+    // Below are HBox elements (children) belonging to playerCards
+    @FXML
+    private HBox playerOne;
+
+    @FXML
+    private HBox playerTwo;
+
+    @FXML
+    private HBox playerThree;
+
+    @FXML
+    private HBox playerFour;
+
+    @FXML
+    private HBox playerFive;
+
+    @FXML
+    private HBox playerSix;
+
+    @FXML
+    private HBox playerSeven;
 
     @FXML
     private HBox dealerCards;
@@ -57,63 +78,180 @@ public class BlackjackController {
     private Label resultLabel;
 
     @FXML
+    private Label cashLabel;
+
+    @FXML
+    private TextField raiseField;
+
+    @FXML
     private Button playAgainButton;
 
     private Blackjack game = new Blackjack();
 
     @FXML
     private void hit() {
-
-        game.hit();
-        if (game.bust == 1) {
-            gameFinished = true; // reveal the dealer's hidden card
-            updateUI();
-            showResult();
-        } else {
-            updateUI();
+        if (game.finished || game.players.get(0).card == 0) { // nothing to do before the deal
+            return;
         }
+        game.hit();
+        updateUI();
+    }
 
-        // UI update
-        int[][] cards = game.getCards(0); // get the array
-        int lastCard = game.pcard - 1;
+    @FXML
+    private void split() {
+        if (game.finished || game.players.get(0).card == 0) { // nothing to do before the deal
+            return;
+        }
+        game.split();
+        updateUI();
+    }
 
-        int rank = cards[lastCard][0];
-        int suit = cards[lastCard][1];
-
-        ImageView cardImage = loadCard(rank, suit); // load the card
-
-        playerCards.getChildren().add(cardImage);
+    @FXML
+    private void doubleDown() {
+        if (game.finished || game.players.get(0).card == 0) { // nothing to do before the deal
+            return;
+        }
+        int hand = game.currentHand;
+        game.doubleDraw();
+        if (game.currentHand == hand && game.players.get(hand).stand && !game.finished) {
+            game.nextHand(); // doubleDraw stands hand after 1 draw
+        }
         updateUI();
     }
 
     @FXML
     private void stand() {
-
+        if (game.finished || game.players.get(0).card == 0) { // nothing to do before the deal
+            return;
+        }
         game.stand();
-        gameFinished = true;
-
         updateUI();
-        showResult();
+    }
+
+    @FXML
+    private void raise() { // RAISE button places the bet and deals, only works before the deal
+        if (game.finished || game.players.get(0).card != 0) {
+            return;
+        }
+        bet();
+        deal();
+    }
+
+    @FXML
+    private void minRaise() {
+        raiseField.setText(String.valueOf(fieldAmount() + interval));
+    }
+
+    @FXML
+    private void minDeduct() {
+        raiseField.setText(String.valueOf(Math.max(0, fieldAmount() - interval)));
+    }
+
+    private int fieldAmount() {
+        try {
+            return Integer.parseInt(raiseField.getText().trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private void bet() { // will happen only once, and then double split etc.
+        int amount;
+        try {
+            amount = Integer.parseInt(raiseField.getText().trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+        if (amount <= 0) {
+            return;
+        }
+        game.bet(amount);
     }
 
     private void startGame() {
-
         gameFinished = false;
         hitButton.setDisable(false);
         standButton.setDisable(false);
-
         game.resetGame();
+        updateUI(); // clears table, waits for raise (bet) and then deal cards
 
-        game.drawCard(0);
-        updateUI();
-        game.drawCard(0);
-        updateUI();
-
-        game.drawCard(1);
-        updateUI();
-        game.drawCard(1);
-        updateUI();
     }
+
+    private void deal() {
+        if (game.players.get(0).bet != 0) {
+            game.draw(game.players.get(0));
+            updateUI();
+            game.draw(game.players.get(0));
+            updateUI();
+            game.dealerDraw();
+            updateUI();
+            game.dealerDraw();
+            if (game.getPlayerScore(0) == 21) { // blackjack, nothing left to do
+                game.stand();
+            }
+            updateUI();
+        }
+    }
+
+private void updateUI() {
+    for (int i = 0; i < players.length; i++) {
+        players[i].getChildren().clear();
+    }
+    dealerCards.getChildren().clear();
+    int[][] d = game.getDealerCards();
+
+    // Player cards
+
+    for (int i = 0; i < game.players.size(); i++) { // access each player obj available or listed
+        for (int j = 0; j < game.players.get(i).card; j++) { // get amount of ranks so get amount of cards
+            players[i].getChildren().add(loadCard(game.players.get(i).p[j][0], game.players.get(i).p[j][1]));
+        }
+    }
+
+    // Dealer cards
+
+    for (int i = 0; i < game.d.card; i++) {
+        if (i == 1 && !game.finished) { // second card stays face down until dealer plays
+            dealerCards.getChildren().add(loadCardBack());
+        } else {
+            dealerCards.getChildren().add(loadCard(d[i][0], d[i][1]));
+        }
+    }
+
+    // Scoreline update, shows every hand so a bust or split still displays correctly
+    StringBuilder scores = new StringBuilder();
+    for (int i = 0; i < game.players.size(); i++) {
+        if (game.players.get(i).card == 0) {
+            continue;
+        }
+        if (scores.length() > 0) {
+            scores.append(" | ");
+        }
+        scores.append(game.getPlayerScore(i));
+        if (game.players.get(i).bust) {
+            scores.append(" BUST");
+        }
+    }
+    playerScore.setText(scores.toString());
+
+    if (game.finished) { // since dealer only starts drawing after game finished
+        dealerScore.setText("" + game.getDealerScore());
+    } else {
+        dealerScore.setText("?");
+    }
+
+    if (game.finished && !gameFinished) {
+        gameFinished = true;
+        for (int i = 0; i < game.players.size(); i++) {
+            game.result(i);
+        }
+        showResult();
+    }
+
+    cashLabel.setText("Cash: " + game.getCash()); // after results so payouts are included
+}
+
+    // ----- Don't have to alternate ----- //
 
     private ImageView loadCard(int rank, int suit) {
 
@@ -130,36 +268,6 @@ public class BlackjackController {
         return card;
     }
 
-    private void updateUI() {
-
-        playerCards.getChildren().clear();
-        dealerCards.getChildren().clear();
-
-        int[][] p = game.getCards(0);
-        int[][] d = game.getCards(1);
-
-        // Draw the cards on the table
-        for (int i = 0; i < game.pcard; i++) {
-            playerCards.getChildren().add(loadCard(p[i][0], p[i][1]));
-        }
-
-        for (int i = 0; i < game.dcard; i++) {
-
-            if (i == 1 && !gameFinished) {
-                dealerCards.getChildren().add(loadCardBack());
-            } else {
-                dealerCards.getChildren().add(loadCard(d[i][0], d[i][1]));
-            }
-        }
-
-        // Scoreline update
-        playerScore.setText("Player: " + game.getScore(0));
-        if (game.dcard != 2) {
-            dealerScore.setText("Dealer: " + game.getScore(1));
-        }
-
-    }
-
     // Draw the face down card for dealer
     private ImageView loadCardBack() {
         String path = "/com/example/assets/image/back_dark.png";
@@ -174,20 +282,19 @@ public class BlackjackController {
     }
 
     public void initialize() {
+        players[0] = playerOne; // fill the array with the FXML hands
+        players[1] = playerTwo;
+        players[2] = playerThree;
+        players[3] = playerFour;
+        players[4] = playerFive;
+        players[5] = playerSix;
+        players[6] = playerSeven;
         startGame();
     }
- 
-    // Final result
+
+    // Final result, need to update
     private void showResult() {
-
-        if (game.result == 1) {
-            resultLabel.setText("YOU WIN!");
-        } else if (game.result == -1) {
-            resultLabel.setText("DEALER WINS!");
-        } else {
-            resultLabel.setText("DRAW!");
-        }
-
+        resultLabel.setText("PAYOUT: " + game.payout);
         resultOverlay.setVisible(true);
         resultOverlay.setManaged(true);
 

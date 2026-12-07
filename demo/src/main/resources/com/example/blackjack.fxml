@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -10,8 +10,8 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-
-<StackPane style="-fx-font-family: 'Segoe UI'; " prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.BlackjackController">
+<?import javafx.scene.text.Font?>
+<StackPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-font-family: 'Segoe UI'; " xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.BlackjackController">
    <children>
       <ImageView fitHeight="1080.0" fitWidth="1920.0">
          <image>
@@ -27,50 +27,74 @@
                <children>
                   <HBox alignment="CENTER" spacing="10.0">
                      <children>
-                        <Label text="Dealer" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" />
+                        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" text="Dealer" />
                         <Label fx:id="dealerScore" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" />
                      </children>
                   </HBox>
-                  <HBox fx:id="dealerCards" alignment="CENTER" minHeight="220.0" spacing="10.0" />
+                  <HBox fx:id="dealerCards" alignment="CENTER" minHeight="220.0" spacing="-77" />
                </children>
             </VBox>
          </top>
-
          <center>
-            <Label text="Dealer stands on 17" BorderPane.alignment="CENTER" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #d0d0d0;" />
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #d0d0d0;" text="Dealer stands on 17" BorderPane.alignment="CENTER" />
          </center>
-
          <bottom>
             <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
                </padding>
                <children>
-                  <HBox fx:id="playerCards" alignment="CENTER" minHeight="220.0" spacing="10.0" />
+                  <HBox fx:id="playerCards" alignment="CENTER_LEFT" minHeight="220.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="224.0" prefWidth="1880.0" spacing="60.0">
+                     <children>
+                        <HBox fx:id="playerOne" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerTwo" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerThree" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerFour" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerFive" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerSix" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                        <HBox fx:id="playerSeven" prefHeight="224.0" prefWidth="200.0" spacing="-77" />
+                     </children></HBox>
                   <HBox alignment="CENTER_LEFT" spacing="10.0">
                      <children>
-                        <Label text="You" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" />
+                        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" text="You" />
                         <Label fx:id="playerScore" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="standButton" mnemonicParsing="false" onAction="#stand" text="STAND" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #b3261e; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
-                        <Button fx:id="hitButton" mnemonicParsing="false" onAction="#hit" text="HIT" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #2e7d32; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
+                        <Button fx:id="splitButton" mnemonicParsing="false" onAction="#split" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #d1bd3d; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="SPLIT" />
+                        <Button fx:id="doubleButton" mnemonicParsing="false" onAction="#doubleDown" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #e2ba46; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="DOUBLE" />
+                        <Button fx:id="deductButton" mnemonicParsing="false" onAction="#minDeduct" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: black; -fx-background-color: #c11c1c; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="-">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <TextField fx:id="raiseField" alignment="CENTER" prefWidth="160.0" promptText="Amount" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 11 12 11 12; -fx-background-radius: 8;" />
+                        <Button fx:id="increaseButton" mnemonicParsing="false" onAction="#minRaise" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: black; -fx-background-color: #0ebb69; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="+">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="raiseButton" mnemonicParsing="false" onAction="#raise" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #454545; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="RAISE" />
+                        <Button fx:id="standButton" mnemonicParsing="false" onAction="#stand" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #b3261e; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="STAND" />
+                        <Button fx:id="hitButton" mnemonicParsing="false" onAction="#hit" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #2e7d32; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="HIT" />
                      </children>
                   </HBox>
                </children>
             </VBox>
          </bottom>
       </BorderPane>
-
-      <Button mnemonicParsing="false" onAction="#backToMenu" text="RETURN TO LOBBY" StackPane.alignment="TOP_RIGHT" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #4a4a4a; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;">
+      <Label fx:id="cashLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-background-color: rgba(0,0,0,0.6); -fx-background-radius: 8; -fx-padding: 10 20 10 20;" text="Cash: 0" StackPane.alignment="TOP_LEFT">
+         <StackPane.margin>
+            <Insets left="20.0" top="20.0" />
+         </StackPane.margin>
+      </Label>
+      <Button mnemonicParsing="false" onAction="#backToMenu" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #4a4a4a; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="RETURN TO LOBBY" StackPane.alignment="TOP_RIGHT">
          <StackPane.margin>
             <Insets right="20.0" top="20.0" />
          </StackPane.margin>
       </Button>
-
-      <VBox fx:id="resultOverlay" maxHeight="-Infinity" maxWidth="-Infinity" style="-fx-background-color: rgba(0,0,0,0.88); -fx-background-radius: 16; -fx-border-color: #f5c542; -fx-border-radius: 16; -fx-border-width: 2; -fx-padding: 40 60 40 60;" alignment="CENTER" spacing="15.0" visible="false">
+      <VBox fx:id="resultOverlay" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="15.0" style="-fx-background-color: rgba(0,0,0,0.88); -fx-background-radius: 16; -fx-border-color: #f5c542; -fx-border-radius: 16; -fx-border-width: 2; -fx-padding: 40 60 40 60;" managed="false" visible="false">
          <children>
-            <Label fx:id="resultLabel" text="Dealer wins" wrapText="true" style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" />
-            <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" text="PLAY AGAIN" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #2e7d32; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" />
+            <Label fx:id="resultLabel" style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #f5c542; -fx-font-family: 'Georgia';" text="Dealer wins" wrapText="true" />
+            <Button fx:id="playAgainButton" mnemonicParsing="false" onAction="#playAgain" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #2e7d32; -fx-background-radius: 8; -fx-padding: 12 24 12 24; -fx-cursor: hand;" text="PLAY AGAIN" />
          </children>
       </VBox>
    </children>
